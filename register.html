@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync - Register Participant</title>
+</head>
+<body>
+
+    <h1>Register Participant</h1>
+
+    <form method="POST">
+        <label>Participant Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Workshop Session</label>
+        <select name="session_id" required>
+            {% for session in sessions %}
+                <option value="{{ session.id }}">{{ session.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

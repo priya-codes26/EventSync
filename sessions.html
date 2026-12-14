@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync - Manage Sessions</title>
+</head>
+<body>
+
+    <h1>Manage Workshop Sessions</h1>
+
+    <form method="POST">
+        <label>Session Name</label>
+        <input type="text" name="name"
+               placeholder="Enter workshop name" required>
+
+        <label>Maximum Participants</label>
+        <input type="number" name="capacity"
+               min="1" placeholder="Enter capacity" required>
+
+        <button type="submit">Add Session</button>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

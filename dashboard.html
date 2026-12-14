@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>EventSync Dashboard</h1>
+    <p>Live Workshop Check-In System</p>
+
+    <h2>Attendance Overview</h2>
+
+    <p>Total Participants: <span id="total">{{ total }}</span></p>
+    <p>Checked In: <span id="checked">{{ checked_in }}</span></p>
+    <p>Remaining: <span id="remaining">{{ remaining }}</span></p>
+
+    <hr>
+
+    <h2>Manage Event</h2>
+
+    <a href="{{ url_for('register') }}">Register Participant</a><br>
+    <a href="{{ url_for('checkin') }}">Participant Check-In</a><br>
+    <a href="{{ url_for('sessions') }}">Manage Sessions</a><br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <h2>Workshop Sessions</h2>
+
+    {% for session in sessions %}
+        <p>{{ session.name }} - Capacity: {{ session.capacity }}</p>
+    {% endfor %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
